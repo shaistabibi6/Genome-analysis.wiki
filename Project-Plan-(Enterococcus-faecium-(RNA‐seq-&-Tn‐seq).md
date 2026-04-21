@@ -10,8 +10,6 @@ To assemble and analyse the genome of *Enterococcus faecium* E745 and identify g
 - input: input illumina data, transcriptomica data
 - Read trimming (Trimmomatic) (~30–90 min)
 - Post-trimming quality check (FastQC) (~20–40 min)
-- Long-read quality assessment (Nanopore/PacBio using NanoPlot/NanoFilt) (~30–60 min)
-
 ---
 
 ## Genome assembly
