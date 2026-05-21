@@ -63,3 +63,65 @@ Proper pairing percentages were also slightly higher for SPAdes, suggesting accu
 The SPAdes assembly showed slightly better RNA-seq mapping statistics overall. This is expected because SPAdes incorporates Illumina short reads during assembly, which improves local sequence accuracy and supports transcript alignment.
 
 The Canu assembly still demonstrated excellent mapping performance and provided better long-range continuity due to the use of long PacBio reads.
+---
+#Grade 4
+## 19. What percentage of your reads map back to your contigs? Why do you think that is?
+
+The RNA-seq reads showed very high mapping rates against both the Canu and SPAdes assemblies.
+
+### Canu assembly
+- Mapping percentage: approximately **98.2–98.7%**
+- Properly paired reads: approximately **96–97%**
+
+### SPAdes assembly
+- Mapping percentage: approximately **99.0–99.2%**
+- Properly paired reads: approximately **97%**
+
+These high mapping percentages indicate that both genome assemblies represent the genome well and contain most regions present in the RNA-seq data. The slightly higher mapping rate for the SPAdes assembly may suggest better assembly completeness or improved correction of sequencing errors.
+
+The high proportion of properly paired reads also suggests:
+- good assembly quality,
+- low contamination,
+- and correct organization of contigs.
+
+---
+
+## 20. What do you interpret from your read coverage differences across the genome?
+
+Read coverage was not uniform across the genome.
+
+Some genomic regions showed:
+- high read coverage,
+- while other regions showed low coverage.
+
+This is expected in RNA-seq experiments because different genes are expressed at different levels. Highly expressed genes produce many RNA transcripts, resulting in high sequencing coverage, whereas lowly expressed or inactive genes generate fewer reads.
+
+Coverage differences may also result from:
+- transcriptional regulation,
+- operon organization in bacteria,
+- GC-content bias,
+- and sequencing bias.
+
+Regions with very high coverage likely correspond to strongly expressed genes, while regions with little or no coverage may represent genes that are inactive under the experimental conditions.
+
+---
+
+## 21. Do you see big differences between replicates?
+
+No major differences were observed between biological replicates.
+
+The mapping statistics were highly similar across all BH and Serum samples:
+- Canu mapping rates remained around **98.5%**
+- SPAdes mapping rates remained around **99.1%**
+
+Properly paired percentages were also very consistent between replicates.
+
+This indicates:
+- good reproducibility between samples,
+- stable sequencing quality,
+- and reliable experimental conditions.
+
+Small differences between replicates are expected and may result from:
+- biological variability,
+- differences in sequencing depth,
+- or minor technical variation during library preparation.
