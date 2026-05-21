@@ -269,3 +269,104 @@ This improves:
 - and repeat resolution.
 
 The Canu correction step reduced noisy reads before final assembly construction.
+-----
+Grade 5
+---
+# 1. Which assembly is more suitable for downstream analyses? Why?
+
+The Canu assembly appears more suitable for downstream analyses.
+
+Reasons:
+- it produced fewer contigs,
+- it generated a much larger continuous contig,
+- it showed a higher N50 value,
+- and it produced a more contiguous genome assembly overall.
+
+QUAST comparison:
+
+| Metric | Canu | SPAdes |
+|---|---|---|
+| Number of contigs | 9 | 11 |
+| Largest contig | 2,763,566 bp | 2,057,311 bp |
+| N50 | 2,763,566 bp | 2,057,311 bp |
+| Total length | 3,135,564 bp | 3,154,008 bp |
+
+The Canu assembly produced a near chromosome-sized contig, indicating much higher assembly continuity.
+
+The SPAdes hybrid assembly still performed well, but it remained more fragmented compared to Canu.
+
+Therefore, the Canu assembly is likely more suitable for:
+- genome structure analysis,
+- comparative genomics,
+- operon analysis,
+- and large-scale genomic interpretation.
+
+---
+
+# 2. What is the size of the largest contig of each assembly?
+
+| Assembly | Largest Contig |
+|---|---|
+| Canu | 2,763,566 bp |
+| SPAdes hybrid | 2,057,311 bp |
+
+The Canu assembly produced a substantially larger contig than SPAdes, suggesting improved long-range assembly continuity.
+
+---
+
+# 3. Which assembly do you think is more accurate?
+
+The SPAdes hybrid assembly is likely more accurate at the nucleotide level.
+
+Reason:
+- SPAdes hybrid assembly uses highly accurate Illumina short reads together with long reads,
+- which helps correct sequencing errors during assembly.
+
+PacBio long reads improve assembly continuity but generally contain higher raw sequencing error rates than Illumina reads.
+
+Therefore:
+- Canu assembly is more contiguous,
+- but SPAdes hybrid assembly is likely more accurate for individual base calls.
+
+This makes SPAdes potentially better for:
+- SNP-level analysis,
+- precise gene prediction,
+- and base-level accuracy.
+
+Meanwhile, Canu is better for:
+- structural continuity,
+- genome completeness,
+- and resolving repetitive regions.
+
+---
+
+# 4. Compare total assembly length to known/expected genome size
+
+The expected Enterococcus faecium genome size is approximately:
+
+```text
+~2.7–3.0 Mb chromosome
+```
+
+The published paper reported:
+- a chromosome size of approximately 2.76 Mb,
+- together with multiple plasmids.
+
+QUAST results:
+
+| Assembly | Total Assembly Length |
+|---|---|
+| Canu | 3,135,564 bp |
+| SPAdes hybrid | 3,154,008 bp |
+
+Interpretation:
+- both assemblies are slightly larger than the chromosome alone,
+- which is expected because plasmid sequences are also included,
+- and both assemblies fall within a biologically reasonable genome size range for Enterococcus faecium.
+
+The assembly lengths suggest:
+- relatively complete genome reconstruction,
+- successful inclusion of plasmid content,
+- and no major genome loss during assembly.
+
+The Canu assembly produced a more continuous chromosome-sized contig, while SPAdes produced a slightly larger but more fragmented assembly.
