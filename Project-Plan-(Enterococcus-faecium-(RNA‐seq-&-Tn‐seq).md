@@ -14,7 +14,7 @@ To assemble and analyse the genome of *Enterococcus faecium* E745 and identify g
 
 ## Genome assembly
 - Genome assembly with PacBio reads (Canu) (~6–24 hours)
-- Hybrid genome assembly with Nanopore + Illumina (SPAdes, extra analysis) (~4–12 hours)
+- Hybrid genome assembly with pacbio + Illumina (SPAdes, extra analysis) (~4–12 hours)
 
 ---
 
@@ -38,7 +38,6 @@ To assemble and analyse the genome of *Enterococcus faecium* E745 and identify g
 - Read counting (HTSeq) (~30–90 min)
 - Differential expression analysis (DESeq2) 
 - Biological interpretation of results 
-- Antibiotic resistance analysis (ResFinder, extra analysis) 
 
 ---
 
@@ -143,7 +142,8 @@ project_e_faecium/
 
 **Extra analyses:**
 - Hybrid genome assembly (SPAdes) (~4–12 hrs)  
-- Antibiotic resistance analysis (ResFinder) (~30 min)  
+- Assembly evaluation extra methods (BUSCO and Mummerplot/ACT)
+ 
 
 ---
 
