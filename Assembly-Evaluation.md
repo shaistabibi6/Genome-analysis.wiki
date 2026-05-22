@@ -43,6 +43,8 @@ The diagonal alignment patterns in both plots indicate:
 The Canu assembly showed better assembly continuity, while the SPAdes assembly showed slightly higher completeness but greater fragmentation.
 
 ---
+Grade 4
+---
 
 # 13. How does your assembly compare with the reference assembly? What could have caused the differences?
 
