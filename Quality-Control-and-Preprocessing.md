@@ -162,3 +162,143 @@ Although trimming slightly reduced the total number of reads, the improvement in
 # Biological Replicates
 
 The experiment included three biological replicates for both BH and Serum conditions. Biological replicates are essential for estimating biological variability and increasing statistical reliability during downstream differential expression analysis using DESeq2.
+
+---
+Grade 4
+---
+# Reads Quality Control
+
+## Question 1. How is the quality of your data?
+
+The overall quality of the RNA-seq dataset was high both before and after preprocessing. Most reads showed Phred quality scores above Q30 across the majority of the read length, indicating low sequencing error rates and reliable base calling.
+
+The raw reads contained several FastQC warnings and failures, mainly related to:
+
+- Sequence duplication levels
+- Adapter contamination
+- Overrepresented sequences
+- Per-base sequence content bias
+- GC-content variation in some samples
+
+Despite these warnings, the sequencing quality itself remained generally strong. The per-base quality plots showed that most bases were located within the green high-quality region, and GC-content distributions were centered around expected values for *Enterococcus faecium*.
+
+After trimming with Trimmomatic, the overall data quality improved substantially. Adapter contamination decreased, low-quality regions were removed, and per-base quality became more stable across the read length. The trimmed dataset was therefore considered suitable for downstream analyses such as mapping, transcript quantification, and differential gene expression analysis.
+
+---
+
+## Question 2. What can generate the “fails” in FastQC that you observe in your data? Can these cause any problems during subsequent analyses?
+
+Several factors can generate FastQC warnings or failures in RNA-seq datasets.
+
+In this dataset, the main causes were:
+
+- Adapter contamination
+- High sequence duplication levels
+- Overrepresented sequences
+- Nucleotide composition bias
+- GC-content variation
+
+Adapter contamination occurs when sequencing adapters remain attached to reads, especially near the 3′ ends. These adapter sequences can interfere with read alignment and reduce mapping accuracy if not removed.
+
+High duplication levels are common in RNA-seq because highly expressed transcripts generate many identical reads. Although duplication may sometimes indicate PCR amplification bias, in transcriptomic datasets it often reflects genuine biological transcript abundance.
+
+Per-base sequence content bias at the beginning of reads is commonly caused by random hexamer priming during cDNA synthesis. This creates uneven nucleotide distributions in early read positions.
+
+GC-content variation and overrepresented sequences may result from highly abundant transcripts, ribosomal RNA contamination, or technical sequencing biases.
+
+These issues can affect downstream analyses by:
+
+- Reducing mapping accuracy
+- Increasing false alignments
+- Biasing transcript quantification
+- Affecting differential expression analysis
+- Increasing noise in statistical comparisons
+
+However, trimming and preprocessing substantially reduced these problems in the dataset. After preprocessing, adapter contamination became minimal and read quality improved, reducing the impact of these issues on downstream analyses.
+
+---
+
+# Reads Preprocessing
+
+## Question 3. How many reads have been discarded after trimming?
+
+After trimming and preprocessing with Trimmomatic, approximately 45–50% of the original reads were removed from the dataset.
+
+The raw RNA-seq samples initially contained approximately:
+
+- 23–27 million reads per sample
+
+After trimming, the remaining paired reads were approximately:
+
+- 12–14 million reads per sample
+
+The reduction occurred because low-quality bases, adapter-contaminated reads, and reads shorter than the minimum length threshold were removed during preprocessing.
+
+Although a substantial number of reads were discarded, the remaining sequencing depth was still sufficient for downstream RNA-seq analyses.
+
+---
+
+## Question 4. How can this affect your future analyses and results?
+
+Discarding low-quality and contaminated reads generally improves the reliability of downstream analyses.
+
+Benefits include:
+
+- Improved mapping accuracy
+- Fewer false alignments
+- More accurate transcript quantification
+- Reduced technical noise
+- More reliable differential expression analysis
+
+Removing poor-quality reads also decreases the likelihood of incorrect biological interpretations caused by sequencing artifacts.
+
+However, trimming also reduces sequencing depth because fewer reads remain available for analysis. Excessive trimming could potentially decrease sensitivity for detecting lowly expressed genes.
+
+In this dataset, the remaining read count after trimming was still sufficiently high for reliable downstream analyses. Therefore, the benefits of improved data quality outweighed the loss of sequencing depth.
+
+---
+
+## Question 5. How is the quality of your data after trimming?
+
+The quality of the RNA-seq dataset improved substantially after trimming.
+
+After preprocessing:
+
+- Adapter contamination was strongly reduced
+- Low-quality bases near read ends were removed
+- Per-base quality scores became more stable
+- Sequence quality remained mostly above Q30
+- GC-content distributions became more consistent
+- Per-base sequence content bias was reduced
+
+Most FastQC quality metrics showed improvement after trimming, and the majority of reads remained within the high-quality regions of the FastQC plots.
+
+Some warnings related to sequence duplication and overrepresented sequences still remained. However, these are commonly observed in RNA-seq datasets because highly expressed transcripts naturally generate duplicated reads.
+
+Overall, the trimmed dataset showed high sequencing quality and was considered suitable for downstream analyses including read mapping, transcript quantification, and differential expression analysis.
+
+---
+
+## Question 6. What quality threshold did you choose for the leading/trailing/slidingwindow parameters, and why?
+
+Trimmomatic preprocessing was performed using the following parameters:
+
+```bash
+SLIDINGWINDOW:4:20
+MINLEN:36
+```
+
+The `SLIDINGWINDOW:4:20` parameter scans reads using a 4-base sliding window and trims the read when the average Phred quality score falls below Q20.
+
+A Q20 threshold was selected because it corresponds to approximately 99% base-calling accuracy, which provides a good balance between maintaining sequencing depth and removing unreliable bases.
+
+The `MINLEN:36` parameter removes reads shorter than 36 bp after trimming. Very short reads are more likely to map ambiguously to the genome and can reduce mapping accuracy.
+
+These thresholds were chosen to:
+
+- Remove low-quality regions
+- Reduce adapter contamination effects
+- Improve mapping reliability
+- Maintain sufficient sequencing depth for downstream analyses
+
+The selected parameters successfully improved overall read quality while retaining enough high-quality reads for reliable transcriptomic analysis.
