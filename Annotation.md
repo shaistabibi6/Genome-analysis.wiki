@@ -73,6 +73,8 @@ Examples of annotated proteins included:
 - ribosomal proteins
 
 ---
+Grade 4
+---
 
 # 15. What types of features are detected by the software? Would you trust the prediction of some features over others and why?
 
